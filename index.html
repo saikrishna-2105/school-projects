@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit properly on mobile screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My School – Company & Project Profile</title>
+
+  <!-- Font Awesome: gives us free icons like <i class="fa-solid fa-house"></i> -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Google Font "Nunito": a friendly, rounded font -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
+
+  <style>
+    /* =====================================================
+       1. COLOURS
+       All colours are saved here as "variables".
+       Change a colour here and it changes on the whole page. These are the variables for the colors.
+       ===================================================== */
+    :root {
+      --maroon: #8d2020; /* main color */
+      --dark: #641515; /* heading */
+      --gold: #e9ad2f; /* decoaration for the heading (use only a little)*/
+      --cream: #fffaf1; /* background color for sections */
+      --text: #382b27; /* text color */
+      --muted: #6d625c; /* specific title - below the heading */
+      --white: #fff;
+      --light-maroon: #ffadad; /* icon background */
+      --feature-tick-list: #4aa152;
+    }
+
+    /* =====================================================
+       2. BASIC SETTINGS FOR THE WHOLE PAGE
+       ===================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      /* padding stays inside the box width */
+    }
+
+    html {
+      scroll-behavior: smooth;
+      /* SMOOTH SCROLLING when a menu link is clicked */
+      scroll-padding-top: 80px;
+      /* stops the sticky menu from covering headings */
+    }
+
+    body {
+      font-family: "Nunito", Arial, sans-serif;    /*the deatils of the whole body is mentioned here*/
+      color: var(--text); /*the variable is mentioned in the above part*/
+      line-height: 1.7;
+      background: var(--white); /*the variable is mentioned in the above part*/
+    }
+
+    img {
+      max-width: 100%;
+      /* images never become wider than the screen.This is the image used  */
+      display: block;
+      border-radius: 16px;
+      background: var(--light-maroon);
+      /* shows a soft colour until a real photo is added */
+    }
+
+    a {
+      text-decoration: none;          /* anchor tag*/
+      color: inherit
+    }
+
+    
+    /* =====================================================
+       3. TITLE STYLING OF THE PAGE ( the website title at the top)
+       ===================================================== */
+    .top-area {
+      background: var(--white);
+      border-top: 3px solid var(--maroon);
+    }
+
+    .page-title {
+      text-align: center;
+      padding: 18px 15px 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-style: italic;
+      color: var(--maroon);
+    }
+
+    /* =====================================================
+       4. NAVIGATION BAR ( the menu at the top )
+       ===================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, .97);
+      border-bottom: 2px solid #ead9c5;
+      box-shadow: 0 4px 16px rgba(80, 30, 20, .09);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 0 25px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 13px 19px;
+      color: #513f38;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .nav-links a i {
+      margin-right: 5px;
+    }
+
+    /* When the mouse is hovering over a menu link */
+    .nav-links a:hover {
+      background: var(--maroon);
+      color: var(--white);
+      border-radius: 10px;
+    }
+
+    /* =========================
+        5. HOME PAGE
+    ========================= */
+    #home {
+      background: #3f0909;
+    }
+
+    .homepage {
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      max-width: 1400px;
+      margin: auto;
+      padding: 60px 7%;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(55, 5, 5, .98) 0%, rgba(70, 8, 8, .88) 37%, rgba(70, 8, 8, .2) 70%, rgba(40, 5, 5, .15)),
+        url("blob:https://chatgpt.com/6cc95bad-28ac-426b-9af0-d16871e7bf77") center/cover no-repeat;
+    }
+
+    .homepage-content {
+      max-width: 570px;
+    }
+
+    .homepage h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 6vw, 5.4rem);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .homepage h2 span {
+      color: #f4bd38;
+      font-style: italic;
+    }
+
+    .homepage-decoration {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--gold);
+    }
+
+    .homepage-decoration:before,
+    .homepage-decoration:after {
+      content: "";
+      width: 120px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .homepage p {
+      font-size: 1.08rem;
+      color: #f8eee7;
+      max-width: 570px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(baby pink);
+      color: var(--white);
+      padding: 12px 24px;
+      border: 1px solid #bd4b43;
+      border-radius: 9px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      background: #a82b28;
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+        6. COMMON STYLES - Used in many places wherever SECTION is used in the whole website
+    ========================= */
+    .section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 75px 30px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-title h2 {
+      display: inline-block;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--maroon);
+      font-size: 2.3rem;
+      position: relative;
+    }
+
+    .section-title h2:before,
+    .section-title h2:after {
+      content: "❧";
+      color: var(--gold);
+      font-size: 1rem;
+      margin: 0 16px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    /* =========================
+      7. ABOUT/COMPANY DETAILS
+    ========================= */
+    #about {
+      background: var(--);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about-image {
+      height: 250px;
+      border-radius: 70px 70px 25px 25px;
+      background:
+        url("") center/cover;
+      
+    }
+
+    .about-text h3 {
+      color: var(--maroon);
+      font-family: Georgia, serif;
+      font-size: 1.65rem;
+      margin-bottom: 12px;
+    }
+
+    .about-text p {
+      color: #4f443f;
+      margin-bottom: 13px;
+    }
+
+    /* =========================
+      8. WHY US/PROJECT DETAILS
+    ========================= */
+    #why-us {
+      background: var(--cream);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 950px;
+      margin: auto;
+      gap: 0 30px;
+    }
+
+    .feature {
+      padding: 2px 8px;
+      border-bottom: 1px solid #eadfce;
+    }
+
+    .feature h3 {
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+
+    .feature p {
+      color: var(--muted);
+    }
+
+    /* =====================================================
+       9. SCHOOL DETAILS - CARD BASED STYLING
+    ===================================================== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      /* 3 cards in one row */
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(18, 51, 95, 0.1);
+    }
+
+    .card h3 {
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    /* Round icon at the top of a card */
+    .icon-circle {
+      width: 55px;
+      height: 55px;
+      background: var(--light-maroon);
+      color: var(--maroon);
+      border-radius: 50%;
+      font-size: 1.4rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    /* Lists inside cards with a gold tick mark */
+    .tick-list {
+      list-style: none;
+    }
+
+    .tick-list li {
+      padding-left: 26px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .tick-list li::before {
+      content: "\f00c";
+      /* Font Awesome "check" icon code */
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      color: var(--feature-tick-list);
+      position: absolute;
+      left: 0;
+    }
+
+    .sub-title {
+      font-size: 1.4rem;
+      color: var(--maroon);
+      margin: 45px 0 20px;
+      text-align: center;
+    }
+
+    /* Styles to the Facilities provided in the school as a table grid */
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      /* 4 small boxes in one row */
+      gap: 18px;
+    }
+
+    .facility {
+      background: var(--baby pink);
+      text-align: center;
+      padding: 22px 10px;
+      border-radius: 16px;
+      border-bottom: 4px solid var(--feature-tick-list);
+      box-shadow: ;
+      font-weight: 600;
+    }
+
+    .facility i {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--maroon);
+      margin-bottom: 10px;
+    }
+
+    /* =========================
+   FOOTER - 3 HORIZONTAL BOXES
+========================= */
+    footer {
+      border-top: 1px solid #d9a66b;
+      background: #fff;
+    }
+
+    .footer-grid {
+      max-width: 1400px;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 0.5fr 1.15fr;
+      min-height: 200px;
+    }
+
+    .footer-box {
+      padding: 0px 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .footer-box+.footer-box {
+      border-left: 1px solid #d8b29b;
+    }
+
+    .footer-box h3 {
+      text-align: center;
+      color: var(--maroon);
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+    }
+
+    .school-name {
+      font-weight: 800;
+      font-size: 1.2rem;
+      text-align: center;
+      color: var(--maroon);
+      margin-bottom: 18px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .social-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: .82rem;
+      color: #3d3733;
+      transition: .2s;
+    }
+
+    .social-link:hover {
+      color: var(--maroon);
+      transform: translateY(-3px);
+    }
+
+    .social-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    .facebook {
+      background: #1877f2
+    }
+
+    .instagram {
+      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+    }
+
+    .youtube {
+      background: #ff0000
+    }
+
+    .website {
+      background: #1682bd
+    }
+
+    .footer-about {
+      margin: 0;
+      color: #4d433e;
+      text-align: left;
+    }
+
+    .footer-about p {
+      margin-bottom: 10px;
+    }
+
+    .copyright {
+      background: #801717;
+      color: #fff;
+      text-align: center;
+      padding: 0px;
+      font-size: .9rem;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ===================== PAGE TITLE ===================== -->
+  <div class="top-area">
+    <div class="page-title">AI HELPS</div>
+  </div>
+
+  <!-- ===================== NAVIGATION BAR =====================
+       Each link has href="#something".
+       It jumps to the section that has id="something". -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i>Home</a></li>
+        <li><a href="#about" class="nav-link"><i class="fa-solid fa-building"></i>Company Profile</a></li>
+        <li><a href="#why-us" class="nav-link"><i class="fa-solid fa-lightbulb"></i>Project Details</a></li>
+        <li><a href="#school" class="nav-link"><i class="fa-solid fa-graduation-cap"></i>School Details</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== 1. HOME ===================== -->
+  <section id="home">
+    <div class="homepage">
+      <div class="homepage-content">
+        <h2>what is AI?<br><span></span></h2>
+
+        <div class="homepage-decoration"><span>✦</span></div>
+
+<p1>AI stands for Artificial Intelligence.
+Artificial Intelligence is a technology that allows computers and machines to perform tasks that normally require human intelligence.
+In simple words:
+AI is the ability of a computer or machine to learn from information, understand things, solve problems, and make decisions in a way that can seem intelligent.
+For example, when you use Google Maps, it can find routes and predict traffic. When YouTube or Instagram recommends videos, AI can analyze what you have watched and suggest things you may like.
+</p1>
+
+        <a href="#about" class="btn">Explore ideas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2. ABOUT/COMPANY DETAILS ===================== -->
+  <section id="about">
+    <div class="section">
+
+      <div class="section-title">
+        <h2>There are 3 main types of AI based on capabilities:</h2>
+        <p>1. Artificial Narrow Intelligence (ANI) — Weak AI
+AI designed to do one specific task or a limited set of tasks.
+Examples:
+Siri and Alexa → voice assistance
+Face recognition → identifying faces
+Netflix/YouTube → recommending videos
+👉 Most AI we use today is Narrow AI.
+
+2. Artificial General Intelligence (AGI) — Strong AI
+AI that would be able to learn, understand, reason, and perform many different kinds of tasks like a human.
+Example:
+ A true AGI could learn mathematics, write a story, learn a new language, solve a science problem, and learn a completely new skill without being specially programmed for each task.
+👉 AGI has not been achieved yet.
+
+3. Artificial Superintelligence (ASI)
+A hypothetical AI that would be more capable than humans across virtually all intellectual areas, including scientific reasoning, creativity, and problem-solving.</p>
+      </div>
+
+      <div class="about-content">
+        <div class="about-image" aria-label="Indian sweets"></div>
+
+        <div class="about-text">
+          <h3>Feature Applications Of AI
+</h3>
+
+          <p>1. AI Robots for Daily Work
+Assist people with disabilities.
+Work in dangerous environments.
+Help in hospitals and warehouses.
+Example: A robot could help move heavy materials in a warehouse, reducing physical strain on workers.
+2.  AI for Elderly Care
+Remind people to take medicines.
+Detect falls using smart devices.
+Contact family members during emergencies.
+Example: A smart device could detect if an elderly person falls and automatically send an alert.
+3. AI in Shopping and Businesses
+Recommend products based on customer needs.
+Predict which products will be needed.
+Manage stock automatically.
+Example: A shop could use AI to predict which products will sell more and keep enough stock.
+4. AI in Agriculture
+AI can help farmers grow more crops while using less water and resources.
+Future uses:
+Monitor soil conditions.
+Predict weather conditions.
+Automatically control irrigation.
+Identify the right time to plant and harvest.
+Example: AI could detect that a particular area of a field needs water and automatically turn on irrigation only there
+5.🏗️ AI in Construction
+Detect safety risks at construction sites.
+Help design buildings.
+Predict equipment failures.
+Monitor construction progress.
+Reduce material waste.
+Example: AI could identify whether workers are wearing required safety equipment.</p>
+
+          <p>
+            AI helps us in diffrent types.These main three types we uses more used people.
+          </p>
+
+          <p>
+            This website is a Class 10 student project created to demonstrate
+            how HTML, CSS and JavaScript can be used to build a simple,
+            attractive and useful website.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== 3. WHY US/PROJECT DETAILS ===================== -->
+  <section id="why-us">
+    <div class="section">
+
+      <div class="section-title">
+        <h2>It is more use ful to us.</h2>
+        <p>in different ways like</p>
+      </div>
+
+      <div class="features">
+
+        <article class="feature">
+          <!-- <div class="feature-icon">🌿</div> -->
+          <div>
+            <h3>1.AI ROBOTS FOR DAILY WORK</h3>
+            <p>Assist people with disabilities.
+Work in dangerous environments.
+Help in hospitals and warehouses.
+Example: A robot could help move heavy materials in a warehouse, reducing physical strain on workers.
+</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <!-- <div class="feature-icon">❤️</div> -->
+          <div>
+            <h3>2.  AI for Elderly Care</h3>
+            <p>Remind people to take medicines.
+Detect falls using smart devices.
+Contact family members during emergencies.
+Example: A smart device could detect if an elderly person falls and automatically send an alert.</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <!-- <div class="feature-icon">🏅</div> -->
+          <div>
+            <h3>3. AI in Shopping and Businesses
+</h3>
+            <p>Recommend products based on customer needs.
+Predict which products will be needed.
+Manage stock automatically.
+Example: A shop could use AI to predict which products will sell more and keep enough stock.
+</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <!-- <div class="feature-icon">👨‍👩‍👧‍👦</div> -->
+          <div>
+            <h3>4. AI in Agriculture</h3>
+            <p>AI can help farmers grow more crops while using less water and resources.
+Future uses:
+Monitor soil conditions.
+Predict weather conditions.
+Automatically control irrigation.
+Identify the right time to plant and harvest.
+Example: AI could detect that a particular area of a field needs water and automatically turn on irrigation only there.
+</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== 4. SCHOOL DETAILS ===================== -->
+  <section id="school">
+    <div class="section">
+      <div class="section-title">
+        <h2>School Details</h2>
+        </h2>
+        <p>Everything our school offers, inside and outside the classroom.</p>
+      </div>
+
+      <div class="card-grid">
+
+        <div class="card">
+          <div class="icon-circle"><i class="fa-solid fa-school"></i></div>
+          <h3>School Name</h3>
+          <p>SINDHU'S NEXTGEN SCHOOL</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-circle"><i class="fa-solid fa-children"></i></div>
+          <h3>Classes Offered</h3>
+          <p>Nursery to Class 10</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-circle"><i class="fa-solid fa-book"></i></div>
+          <h3>Academic Programs</h3>
+          <ul class="tick-list">
+            <li>Regular school curriculum</li>
+            <li>Olympiad coaching</li>
+            <li>Spoken English classes</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="icon-circle"><i class="fa-solid fa-microchip"></i></div>
+          <h3>Technology Facilities</h3>
+          <ul class="tick-list">
+            <li>Robotics, Coding and ATL labs</li>
+            <li>3D printing</li>
+            <li>Smart boards in every class</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="icon-circle"><i class="fa-solid fa-futbol"></i></div>
+          <h3>Sports</h3>
+          <ul class="tick-list">
+            <li>Cricket and football</li>
+            <li>Kabaddi and kho-kho</li>
+            <li>Yoga and athletics</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="icon-circle"><i class="fa-solid fa-masks-theater"></i></div>
+          <h3>Extracurricular Activities</h3>
+          <ul class="tick-list">
+            <li>Music and dance</li>
+            <li>Art and craft</li>
+            <li>Science fair and debates</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Facilities with icons -->
+      <h3 class="sub-title">Our Facilities</h3>
+      <div class="facility-grid">
+        <div class="facility"><i class="fa-solid fa-robot"></i>Robotics Lab</div>
+        <div class="facility"><i class="fa-solid fa-code"></i>Coding Lab</div>
+        <div class="facility"><i class="fa-solid fa-desktop"></i>Computer Lab</div>
+        <div class="facility"><i class="fa-solid fa-flask"></i>ATL Lab</div>
+        <div class="facility"><i class="fa-solid fa-cube"></i>3D Printing</div>
+        <div class="facility"><i class="fa-solid fa-futbol"></i>Sports</div>
+        <div class="facility"><i class="fa-solid fa-chalkboard"></i>Smart Classrooms</div>
+        <div class="facility"><i class="fa-solid fa-book-open-reader"></i>Library</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================== FOOTER: THREE HORIZONTAL BOXES ===================== -->
+  <footer>
+
+    <div class="footer-grid">
+
+      <!-- BOX 1 -->
+      <div class="footer-box">
+        <div class="school-name">Sindhu School Narasaraopet</div>
+
+        <div class="social-links">
+
+          <a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+            <span class="social-icon facebook">f</span>
+            Facebook
+          </a>
+
+          <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener"
+            aria-label="Instagram">
+            <span class="social-icon instagram">◎</span>
+            Instagram
+          </a>
+
+          <a class="social-link" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+            <span class="social-icon youtube">▶</span>
+            YouTube
+          </a>
+
+          <a class="social-link" href="https://sindhuschool.com/" target="_blank" rel="noopener"
+            aria-label="School Website">
+            <span class="social-icon website">🌐</span>
+            Website
+          </a>
+
+        </div>
+      </div>
+
+      <!-- BOX 2 -->
+      <div class="footer-box">
+        <div class="footer-about">
+
+          <h3>About Sindhu School</h3>
+
+          <p>
+            Sindhu School Narasaraopet is committed to providing quality
+            education and holistic development for every student.
+          </p>
+
+          <p>
+            The school encourages students to develop academic knowledge,
+            creativity, communication skills, confidence and responsible
+            citizenship.
+          </p>
+
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      © <span id="year"></span> Sindhu School Narasaraopet. All Rights Reserved.
+    </div>
+
+  </footer>
+
+
+
+</body>
+
+</html>
